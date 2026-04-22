@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мудборд — JBL Headphones Landing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0A0A0F;
+    --surface: #111118;
+    --card: #16161F;
+    --border: #1E1E2E;
+    --accent1: #FF3D00;
+    --accent2: #FF6B35;
+    --accent3: #FFB700;
+    --white: #F5F5F0;
+    --muted: #6B6B80;
+    --text: #E8E8E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 48px 40px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left {}
+  .project-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--white);
+  }
+  .project-title span { color: var(--accent1); }
+  .project-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 10px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .adjectives {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .adj-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+  .adj-tag:nth-child(1) { background: var(--accent1); color: #fff; }
+  .adj-tag:nth-child(2) { background: transparent; border: 1px solid var(--accent2); color: var(--accent2); }
+  .adj-tag:nth-child(3) { background: transparent; border: 1px solid var(--accent3); color: var(--accent3); }
+  .adj-tag:nth-child(4) { background: transparent; border: 1px solid var(--muted); color: var(--muted); }
+  .adj-tag:nth-child(5) { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── GRID LAYOUT ── */
+  .board {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 16px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-inner { padding: 24px; }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .card-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* ── COLOR PALETTE CARD ── */
+  .palette-card {
+    grid-column: span 2;
+  }
+  .palette-swatches {
+    display: flex;
+    gap: 0;
+    height: 90px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .swatch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 12px;
+    position: relative;
+    transition: flex 0.3s ease;
+  }
+  .swatch:hover { flex: 1.4; }
+  .swatch-hex {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .swatch-name {
+    font-size: 9px;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+  .s1 { background: #0A0A0F; }
+  .s1 .swatch-hex, .s1 .swatch-name { color: #555; }
+  .s2 { background: #111118; }
+  .s2 .swatch-hex, .s2 .swatch-name { color: #666; }
+  .s3 { background: #1E1E2E; }
+  .s3 .swatch-hex, .s3 .swatch-name { color: #888; }
+  .s4 { background: #FF3D00; }
+  .s4 .swatch-hex, .s4 .swatch-name { color: #fff; }
+  .s5 { background: #FF6B35; }
+  .s5 .swatch-hex, .s5 .swatch-name { color: #fff; }
+  .s6 { background: #FFB700; }
+  .s6 .swatch-hex, .s6 .swatch-name { color: #000; }
+  .s7 { background: #F5F5F0; }
+  .s7 .swatch-hex, .s7 .swatch-name { color: #555; }
+
+  .palette-labels {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .pal-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .pal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ── TYPOGRAPHY CARD ── */
+  .typo-card { grid-column: span 1; }
+  .font-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .font-row { border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .font-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .font-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--accent1);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .font-h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .font-h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .font-body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .font-mono {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+  }
+  .font-name-tag {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* ── MOOD / VISUAL REFERENCE CARDS ── */
+  .mood-grid {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .visual-card { }
+  .visual-box {
+    width: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .v1 {
+    height: 180px;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1A0A00 40%, #FF3D00 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+  .v1-content {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+  /* Headphone SVG visual */
+  .headphone-visual {
+    height: 160px;
+    background: #0D0D15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hp-svg { opacity: 0.9; }
+
+  .v2 {
+    height: 160px;
+    background: radial-gradient(ellipse at 30% 70%, #FF3D00 0%, #0A0A0F 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v3 {
+    height: 160px;
+    background: linear-gradient(160deg, #111118, #0A0A0F);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .soundwave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 60px;
+  }
+  .bar {
+    width: 4px;
+    background: var(--accent1);
+    border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+  .bar:nth-child(2) { height: 40px; animation-delay: 0.1s; }
+  .bar:nth-child(3) { height: 55px; animation-delay: 0.2s; }
+  .bar:nth-child(4) { height: 35px; animation-delay: 0.3s; }
+  .bar:nth-child(5) { height: 50px; animation-delay: 0.4s; }
+  .bar:nth-child(6) { height: 25px; animation-delay: 0.5s; }
+  .bar:nth-child(7) { height: 45px; animation-delay: 0.6s; }
+  .bar:nth-child(8) { height: 30px; animation-delay: 0.7s; }
+  .bar:nth-child(9) { height: 55px; animation-delay: 0.8s; }
+  .bar:nth-child(10){ height: 20px; animation-delay: 0.9s; }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.3); }
+  }
+  .v4 {
+    height: 160px;
+    background: #0F0F18;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+  }
+  .v4-block { background: var(--border); }
+  .v4-block:nth-child(1) { background: #FF3D00; }
+  .v4-block:nth-child(3) { background: #1E1E2E; }
+
+  /* ── UI ELEMENTS CARD ── */
+  .ui-card {
+    grid-column: span 2;
+  }
+  .ui-elements {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .ui-group { }
+  .ui-group-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .btn-primary {
+    background: var(--accent1);
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent1);
+    border: 1.5px solid var(--accent1);
+    padding: 10px 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: block;
+  }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 1px;
+    letter-spacing: 0.5px;
+  }
+  .tag-red { background: rgba(255,61,0,0.15); color: var(--accent1); border: 1px solid rgba(255,61,0,0.3); }
+  .tag-orange { background: rgba(255,107,53,0.1); color: var(--accent2); border: 1px solid rgba(255,107,53,0.25); }
+  .tag-yellow { background: rgba(255,183,0,0.1); color: var(--accent3); border: 1px solid rgba(255,183,0,0.25); }
+  .tag-neutral { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+  .card-ui {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 14px;
+    width: 160px;
+  }
+  .card-ui-img {
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(135deg, #1A0800, #FF3D00);
+    border-radius: 2px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .card-ui-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .card-ui-sub { font-size: 10px; color: var(--muted); }
+  .card-ui-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent1);
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  /* ── PHOTO STYLE CARD ── */
+  .photo-card { grid-column: span 1; }
+  .photo-samples {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .photo-row { display: flex; gap: 8px; }
+  .photo-thumb {
+    flex: 1;
+    height: 70px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .ph1 { background: linear-gradient(135deg, #0A0A0F, #1A0800, #FF3D00); }
+  .ph2 { background: radial-gradient(circle, #222, #000); }
+  .ph3 { background: linear-gradient(180deg, #1A1A2E, #FF3D00 200%); }
+  .ph4 { background: conic-gradient(from 0deg, #0A0A0F, #FF3D00, #0A0A0F); }
+  .photo-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 2px;
+    text-align: center;
+  }
+  .photo-desc {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* ── EMOTION CARD ── */
+  .emotion-card { grid-column: span 3; }
+  .emotion-inner {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .emotion-text {
+    flex: 1;
+  }
+  .emotion-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .emotion-quote span { color: var(--accent1); }
+  .emotion-body {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+  .emotion-pillars {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+  }
+  .pillar {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 20px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+  .pillar:nth-child(1)::before { background: var(--accent1); }
+  .pillar:nth-child(2)::before { background: var(--accent2); }
+  .pillar:nth-child(3)::before { background: var(--accent3); }
+  .pillar-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .pillar-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .pillar-text { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .footer-left span { color: var(--accent1); }
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--border);
+  }
+
+  /* divider */
+  .section-wrap { margin-bottom: 32px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="project-label">КП-9 · Мудборд · Мещишена В.Б.</div>
+    <h1 class="project-title">JBL<span>.</span><br>Headphones</h1>
+    <p class="project-sub">Лендінг для продажу бездротових навушників · ВВ-41 · 2026</p>
+  </div>
+  <div class="header-right">
+    <div class="adjectives">
+      <div class="adj-tag">ТЕХНОЛОГІЧНИЙ</div>
+      <div class="adj-tag">ДИНАМІЧНИЙ</div>
+      <div class="adj-tag">СМІЛИВИЙ</div>
+      <div class="adj-tag">ПРЕМІАЛЬНИЙ</div>
+      <div class="adj-tag">МОБІЛЬНИЙ</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: COLOR + TYPOGRAPHY -->
+<div class="section-wrap">
+  <div class="section-label">01 · Колірна палітра та типографіка</div>
+  <div class="board">
+
+    <!-- PALETTE -->
+    <div class="card palette-card">
+      <div class="card-inner">
+        <div class="card-title">Колірна палітра</div>
+        <div class="palette-swatches" style="margin-top:14px;">
+          <div class="swatch s1"><span class="swatch-hex">#0A0A0F</span><span class="swatch-name">Чорний фон</span></div>
+          <div class="swatch s2"><span class="swatch-hex">#111118</span><span class="swatch-name">Поверхня</span></div>
+          <div class="swatch s3"><span class="swatch-hex">#1E1E2E</span><span class="swatch-name">Рамки</span></div>
+          <div class="swatch s4"><span class="swatch-hex">#FF3D00</span><span class="swatch-name">Акцент 1</span></div>
+          <div class="swatch s5"><span class="swatch-hex">#FF6B35</span><span class="swatch-name">Акцент 2</span></div>
+          <div class="swatch s6"><span class="swatch-hex">#FFB700</span><span class="swatch-name">Акцент 3</span></div>
+          <div class="swatch s7"><span class="swatch-hex">#F5F5F0</span><span class="swatch-name">Текст</span></div>
+        </div>
+        <div class="palette-labels">
+          <div class="pal-item"><div class="pal-dot" style="background:#0A0A0F;border:1px solid #333;"></div>Фон — майже чорний, глибокий</div>
+          <div class="pal-item"><div class="pal-dot" style="background:#FF3D00;"></div>Акцент — насичений помаранчево-червоний (JBL signature)</div>
+          <div class="pal-item"><div class="pal-dot" style="background:#FFB700;"></div>Контрастний акцент — золотистий (ціни, хайлайти)</div>
+        </div>
+        <p class="card-desc" style="margin-top:12px;">Темна база створює відчуття преміальності та технологічності. Яскравий помаранчево-червоний акцент (корпоративний колір JBL) привертає увагу до CTA-елементів. Золотистий — для цін та рейтингів.</p>
+      </div>
+    </div>
+
+    <!-- TYPOGRAPHY -->
+    <div class="card typo-card">
+      <div class="card-inner">
+        <div class="card-title">Типографіка</div>
+        <div class="font-showcase" style="margin-top:14px;">
+          <div class="font-row">
+            <div class="font-role">H1 — заголовок</div>
+            <div class="font-h1">Sound<br>Reborn.</div>
+            <div class="font-name-tag">Syne — 800 · розмір 48–72px</div>
+          </div>
+          <div class="font-row">
+            <div class="font-role">H2 — підзаголовок</div>
+            <div class="font-h2">Бездротова свобода</div>
+            <div class="font-name-tag">Syne — 700 · розмір 28–36px</div>
+          </div>
+          <div class="font-row">
+            <div class="font-role">Body — основний текст</div>
+            <div class="font-body">Навушники JBL поєднують глибокий бас, кришталево чистий звук та 40 годин автономної роботи.</div>
+            <div class="font-name-tag">DM Sans — 400 · розмір 14–16px</div>
+          </div>
+          <div class="font-row">
+            <div class="font-role">Label / Tag</div>
+            <div class="font-mono">БЕСТСЕЛЕР · від 3 499 ₴</div>
+            <div class="font-name-tag">Space Mono — 400 · розмір 10–12px</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2: MOOD VISUALS -->
+<div class="section-wrap">
+  <div class="section-label">02 · Візуальний настрій та атмосфера</div>
+  <div class="mood-grid">
+
+    <div class="card visual-card">
+      <div class="visual-box v1">
+        <div class="v1-content">HERO БЛОК<br>темна естетика + продукт на акценті</div>
+      </div>
+      <div style="padding: 14px 16px;">
+        <div class="card-title">Hero-настрій</div>
+        <p class="card-desc">Темний фон з яскравим акцентним градієнтом позаду продукту. Продукт — "героєм" кадру. Відчуття концерту, адреналіну, руху.</p>
+      </div>
+    </div>
+
+    <div class="card visual-card">
+      <div class="visual-box headphone-visual">
+        <svg class="hp-svg" width="100" height="90" viewBox="0 0 100 90" fill="none">
+          <path d="M20 50 Q20 20 50 20 Q80 20 80 50" stroke="#FF3D00" stroke-width="3" fill="none"/>
+          <rect x="12" y="48" width="16" height="26" rx="8" fill="#FF3D00" opacity="0.9"/>
+          <rect x="72" y="48" width="16" height="26" rx="8" fill="#FF3D00" opacity="0.9"/>
+          <rect x="14" y="52" width="12" height="18" rx="6" fill="#1A0800"/>
+          <rect x="74" y="52" width="12" height="18" rx="6" fill="#1A0800"/>
+          <circle cx="50" cy="50" r="3" fill="#FF6B35" opacity="0.5"/>
+        </svg>
+      </div>
+      <div style="padding: 14px 16px;">
+        <div class="card-title">Іконографіка продукту</div>
+        <p class="card-desc">Мінімалістичні SVG/векторні іконки. Тонкі лінії, акцентний колір. Відображення технічних переваг через символи.</p>
+      </div>
+    </div>
+
+    <div class="card visual-card">
+      <div class="visual-box v2">
+        <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:white;text-align:center;line-height:1.1;opacity:0.9;">40H<br><span style="font-size:13px;letter-spacing:3px;opacity:0.6;">BATTERY</span></div>
+      </div>
+      <div style="padding: 14px 16px;">
+        <div class="card-title">Big Number Stats</div>
+        <p class="card-desc">Великі цифри + мінімум тексту. Характеристики подаються як факти, які "вражають" з першого погляду.</p>
+      </div>
+    </div>
+
+    <div class="card visual-card">
+      <div class="visual-box v3">
+        <div class="soundwave">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:9px;color:#FF3D00;letter-spacing:2px;">PURE SOUND</div>
+      </div>
+      <div style="padding: 14px 16px;">
+        <div class="card-title">Звукова хвиля</div>
+        <p class="card-desc">Анімовані елементи — звукові хвилі, пульсація — підкреслюють аудіо-тематику. Динамічний декор без зайвої складності.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 3: UI ELEMENTS + PHOTO STYLE -->
+<div class="section-wrap">
+  <div class="section-label">03 · UI-елементи та фотостиль</div>
+  <div class="board">
+
+    <!-- UI ELEMENTS -->
+    <div class="card ui-card">
+      <div class="card-inner">
+        <div class="card-title">UI-елементи та паттерни</div>
+        <div class="ui-elements" style="margin-top:16px;">
+          <div class="ui-group">
+            <div class="ui-group-label">Кнопки</div>
+            <button class="btn-primary">КУПИТИ ЗАРАЗ</button>
+            <button class="btn-outline">ДІЗНАТИСЬ БІЛЬШЕ</button>
+            <button class="btn-ghost">Порівняти моделі</button>
+          </div>
+          <div class="ui-group">
+            <div class="ui-group-label">Теги / Бейджі</div>
+            <div class="tag-row">
+              <span class="tag tag-red">BESTSELLER</span>
+              <span class="tag tag-orange">NEW</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag tag-yellow">-15%</span>
+              <span class="tag tag-neutral">40H BATTERY</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag tag-neutral">ANC</span>
+              <span class="tag tag-neutral">BT 5.3</span>
+              <span class="tag tag-neutral">IPX5</span>
+            </div>
+          </div>
+          <div class="ui-group">
+            <div class="ui-group-label">Картка продукту</div>
+            <div class="card-ui">
+              <div class="card-ui-img">🎧</div>
+              <div class="card-ui-title">JBL Tune 770NC</div>
+              <div class="card-ui-sub">Бездротові · ANC · 70H</div>
+              <div class="card-ui-price">3 499 ₴</div>
+            </div>
+          </div>
+        </div>
+        <p class="card-desc" style="margin-top:16px;">Кнопки — без заокруглення (radius 2px), гострі та сміливі. Акцентний колір для Primary CTA. Картки — темний фон, тонка рамка. Шрифт кнопок — UPPERCASE для відчуття сили.</p>
+      </div>
+    </div>
+
+    <!-- PHOTO STYLE -->
+    <div class="card photo-card">
+      <div class="card-inner">
+        <div class="card-title">Фотостиль</div>
+        <div class="photo-samples" style="margin-top:14px;">
+          <div class="photo-row">
+            <div>
+              <div class="photo-thumb ph1">🎧</div>
+              <div class="photo-label">ТЕМНИЙ ФОН</div>
+            </div>
+            <div>
+              <div class="photo-thumb ph2">⚡</div>
+              <div class="photo-label">СТУДІЙНИЙ</div>
+            </div>
+          </div>
+          <div class="photo-row">
+            <div>
+              <div class="photo-thumb ph3">🏃</div>
+              <div class="photo-label">LIFESTYLE</div>
+            </div>
+            <div>
+              <div class="photo-thumb ph4">🎵</div>
+              <div class="photo-label">АБСТРАКЦІЯ</div>
+            </div>
+          </div>
+        </div>
+        <p class="photo-desc">Продукт на темному або нейтральному фоні з акцентним підсвічуванням. Lifestyle-фото: молодь у русі (спорт, місто, навчання). Тонування — холодне або контрастне, без теплих фільтрів. Зерниста текстура — як стилістичний прийом.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 4: EMOTIONS + PILLARS -->
+<div class="section-wrap">
+  <div class="section-label">04 · Емоційний концепт та обґрунтування</div>
+  <div class="board" style="grid-template-columns:1fr;">
+    <div class="card emotion-card">
+      <div class="card-inner">
+        <div class="emotion-inner">
+          <div class="emotion-text">
+            <div class="emotion-quote">«Звук, який <span>відчувають</span><br>усім тілом»</div>
+            <p class="emotion-body">
+              Візуальна мова лендінгу побудована навколо ідеї: JBL — це не просто навушники, це спосіб життя та емоція. Темна, агресивна естетика з палаючим помаранчево-червоним акцентом апелює до цільової аудиторії (студенти, спортсмени, молоді фахівці) та передає відчуття енергії, руху та свободи. Стилістика навмисно виходить за межі "нейтрального магазину" — тут продається досвід.
+            </p>
+          </div>
+          <div class="emotion-pillars">
+            <div class="pillar">
+              <span class="pillar-emoji">⚡</span>
+              <div class="pillar-title">Енергія</div>
+              <p class="pillar-text">Динамічні акценти, великі числа, сміливі заголовки — все кричить про потужність звуку.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-emoji">🎯</span>
+              <div class="pillar-title">Чіткість</div>
+              <p class="pillar-text">Мінімум зайвих елементів. Кожен блок має одну чітку мету. Жодного "шуму".</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar-emoji">🏆</span>
+              <div class="pillar-title">Преміальність</div>
+              <p class="pillar-text">Темна палітра, якісна типографіка та акуратна верстка створюють відчуття люксового продукту.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">КП-9 · Мещишена Вероніка Богданівна · <span>ВВ-41</span> · 2026</div>
+  <div class="footer-right">Мудборд · Visual Research · JBL Headphones Landing Page</div>
+</div>
+
+</body>
+</html>
